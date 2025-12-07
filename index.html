@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard</title>
+
+  <link rel="stylesheet" href="/style.css" />
+
+  <!-- Skycons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/skycons/1396634940/skycons.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body id="appBody">
+
+  <!-- NIGHT STARS LAYER -->
+  <div id="stars" class="stars hidden"></div>
+  <div id="stars2" class="stars stars2 hidden"></div>
+
+  <div class="container">
+
+    <header class="hero">
+      <h1>Weather Dashboard</h1>
+      <p class="tagline">Apple Hybrid UI • Dynamic Time-Based Background</p>
+    </header>
+
+    <main class="grid">
+
+      <!-- SEARCH -->
+      <section class="panel glass">
+        <h2 class="section-title">Search Weather</h2>
+
+        <div class="input-row">
+          <input id="cityInput" placeholder="Search any city, locality..." />
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="loader" class="loader hidden"></div>
+
+        <div id="searchResult" class="result-card hidden">
+          <div class="result-head">
+            <div>
+              <h3 id="cityName"></h3>
+              <p id="condition"></p>
+            </div>
+            <canvas id="iconCanvas" width="90" height="90"></canvas>
+          </div>
+
+          <h1 id="temperature" class="big-temp"></h1>
+          <div class="chips" id="searchDetails"></div>
+        </div>
+      </section>
+
+      <!-- WORLD -->
+      <section class="panel glass">
+        <h2 class="section-title">World Weather (Select)</h2>
+
+        <div class="select-grid">
+          <select id="continentSelect"><option value="">Continent</option></select>
+          <select id="countrySelect" disabled><option value="">Country</option></select>
+        </div>
+
+        <div class="input-row small">
+          <input id="locCityInput" placeholder="City..." disabled />
+          <button id="locCityBtn" disabled>Load</button>
+        </div>
+
+        <div id="locationWeather" class="result-card hidden">
+          <div class="result-head">
+            <div>
+              <h3 id="locCityName"></h3>
+              <p id="locCondition"></p>
+            </div>
+            <canvas id="locIconCanvas" width="80" height="80"></canvas>
+          </div>
+
+          <h1 id="locTemperature" class="big-temp"></h1>
+          <div class="chips" id="locDetails"></div>
+        </div>
+      </section>
+
+      <!-- FORECAST -->
+      <section class="panel glass wide">
+        <h2 class="section-title">7-Day Forecast</h2>
+        <div id="forecast" class="forecast-row"></div>
+      </section>
+
+      <!-- HOURLY -->
+      <section class="panel glass wide">
+        <h2 class="section-title">Next 24 Hours</h2>
+        <canvas id="hourlyChart"></canvas>
+        <div id="hourlyStrip" class="hourly-row"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
